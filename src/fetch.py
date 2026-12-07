@@ -8,8 +8,10 @@ MONTHS_DE = [
     "Juli", "August", "September", "Oktober", "November", "Dezember",
 ]
 TAGS_JSON_URL = "https://share.erfindergeist.org/config/tags.json"
-CHRONICLE_JSON_URL = "https://share.erfindergeist.org/config/chronicle.json"
-LINKS_JSON_URL = "https://share.erfindergeist.org/config/links.json"
+# Public read-only Nextcloud share "Public" (same one as deploy-share.yml in the website repo)
+CLOUD_CONFIG_URL = "https://cloud.erfindergeist.org/public.php/dav/files/wnTXZ6tpHCbNTDf/Configs"
+CHRONICLE_JSON_URL = f"{CLOUD_CONFIG_URL}/chronicle.json"
+LINKS_JSON_URL = f"{CLOUD_CONFIG_URL}/links.json"
 
 def _load_links() -> dict[str, dict]:
     response = requests.get(LINKS_JSON_URL, timeout=15)

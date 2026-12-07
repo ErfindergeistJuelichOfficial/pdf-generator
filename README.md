@@ -43,6 +43,9 @@ The finished PDFs will be placed in the `output/` folder:
 The API URL is defined in `compose.yaml` and points to the live data from erfindergeist.org.
 For a different URL, create a `.env` file (see `.env.example`).
 
+The Tätigkeitsnachweise are built from `chronicle.json` and `links.json`, which are loaded directly from the
+public Nextcloud share on cloud.erfindergeist.org (`Public/Configs`, URL in `src/fetch.py`).
+
 ## Automated Generation
 
 A GitHub Actions workflow runs **every Monday at 03:00 UTC** and publishes a new

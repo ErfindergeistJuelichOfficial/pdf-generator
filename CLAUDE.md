@@ -14,6 +14,7 @@ Umbenennung von Datein müssen in **README.md**, **`.github/workflows/generate-p
 
 - `src/fetch.py` liest Tags aus dem `description`-Feld der API und leitet daraus Ort und Beschreibungstext ab.
 - Events werden gefiltert wenn: `status != "CONFIRMED"`, Titel enthält `"PLATZHALTER"`, oder Tag `#platzhalter` gesetzt ist.
+- `chronicle.json` und `links.json` (Tätigkeitsnachweise) kommen direkt aus der Nextcloud (öffentlicher Share, `Public/Configs`), nicht von share.erfindergeist.org. Der Share-Token steht in `src/fetch.py` und im Website-Repo in `deploy-share.yml`; bei einem neuen Link beide anpassen.
 - Assets liegen auf https://share.erfindergeist.org/ es gibt dort folgende config jsons:
   - Font assets: https://share.erfindergeist.org/config/fonts.json
   - QR Assets: https://share.erfindergeist.org/config/qr.json
