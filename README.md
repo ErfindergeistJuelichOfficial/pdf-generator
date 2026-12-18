@@ -42,20 +42,25 @@ The finished PDFs will be placed in the `output/` folder:
 
 ## Configuration
 
-The API URL is defined in `compose.yaml` and points to the live data from erfindergeist.org.
-For a different URL, create a `.env` file (see `.env.example`).
+The API URL is set as `TERMINE_JSON_URL` in a `.env` file, which is required before the first run.
+`.env.example` points to the live data from erfindergeist.org:
+
+```bash
+cp .env.example .env
+```
 
 The Tätigkeitsnachweise are built from `chronicle.json` and `links.json`, which are loaded directly from the
 public Nextcloud share on cloud.erfindergeist.org (`Public/Configs`, URL in `src/fetch.py`).
 
 The HTML templates and their two stylesheets (`paper.css`, `style.css`) are loaded from the same share
 (`Public/Templates`) on every run. Changes there take effect on the next run, without a commit.
+How to add a new template is described in [pdf_to_template_plan.md](pdf_to_template_plan.md) (German).
 
 ## Automated Generation
 
-A GitHub Actions workflow runs **every Monday at 03:00 UTC** and publishes a new
-[Release](../../releases) with all four PDFs.
-The workflow can also be triggered manually via **Actions → Termine PDF generieren → Run workflow**.
+A GitHub Actions workflow runs **every Monday at 03:17 UTC** and publishes a new
+[Release](../../releases) with all PDFs.
+The workflow can also be triggered manually via **Actions → PDF generieren → Run workflow**.
 
 ## VS Code Extensions
 

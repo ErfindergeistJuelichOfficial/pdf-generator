@@ -5,7 +5,7 @@ damit es automatisch bei `podman compose up` und im CI-Release mitgeneriert wird
 
 ---
 
-> **Wichtig:** Bei der Umsetzung eines PDFs als HTML-Template dürfen **Inhalt, Text und Wortlaut** der umzuwandelnden Dokumente vorerst **nicht verändert** werden. Das Template muss das Original 1:1 wiedergeben.
+> **Wichtig:** Bei der Umsetzung eines PDFs als HTML-Template dürfen **Inhalt, Text und Wortlaut** der umzuwandelnden Dokumente vorerst **nicht verändert** werden. Der Inhalt muss das Original 1:1 wiedergeben. Das Aussehen (Rand, Schrift, Abstände) folgt dagegen dem gemeinsamen Design System, nicht dem Original.
 
 ---
 
@@ -13,8 +13,8 @@ damit es automatisch bei `podman compose up` und im CI-Release mitgeneriert wird
 
 1. **PDF lesen** — Claude Code kann `.pdf`-Dateien direkt lesen und visualisieren
 2. **Layout analysieren** — statisch oder dynamisch? (siehe Entscheidungsbaum)
-3. **Template erstellen** — `<name>.html` (Design System beachten, kein CSS im HTML) und in die Cloud nach `Public/Templates` hochladen
-4. **`src/main.py` eintragen** — Template laden + Render-Aufruf ergänzen
+3. **Template erstellen** — `<name>.html` (Design System beachten, vorhandene Klassen aus `style.css` nutzen, kein CSS im HTML) und in die Cloud nach `Public/Templates` hochladen
+4. **`src/main.py` eintragen** — statisch in `STATIC_TEMPLATES`, dynamisch in `CONFIGS`
 5. **`README.md` updaten** — neue Zeile in der Ausgabetabelle
 6. **`.github/workflows/generate-pdf.yml` updaten** — neue Zeile in der Release-Body-Tabelle
 
@@ -27,7 +27,7 @@ Braucht das Dokument Termine/Event-Daten aus der API?
 │
 ├─ Nein → Statisches Template
 │          └─ Kein chunks-Rendering, kein orientation-Parameter nötig
-│             Render-Aufruf: template.render()
+│             → Eintrag in STATIC_TEMPLATES-Liste in main.py
 │
 └─ Ja  → Dynamisches Template (wie termine.html / termine_repaircafe.html)
            └─ chunks-Variable, orientation-Parameter
@@ -36,9 +36,10 @@ Braucht das Dokument Termine/Event-Daten aus der API?
 
 ---
 
-## Design System (statische Templates)
+## Design System
 
-Alle statischen Templates verwenden diese einheitlichen Werte:
+Alle Templates verwenden diese einheitlichen Werte. Einzige Ausnahme sind die Terminplakate
+(Klasse `.poster`): gleicher Rand, aber 11pt Schrift und Caveat für Titel.
 
 | Eigenschaft | Wert |
 | --- | --- |
@@ -54,7 +55,7 @@ Alle statischen Templates verwenden diese einheitlichen Werte:
 | Unterschrifts-Linie | `border-bottom: 1px solid #111`, `height: 9mm` |
 | Unterschrifts-Label | `8pt #555` |
 
-Die Werte stehen in `paper.css` und `style.css` und gelten für alle Templates.
+Die Werte stehen in `paper.css` und `style.css` (in der Cloud neben den Templates).
 Regeln dazu stehen in `CLAUDE.md` im Abschnitt „CSS“.
 
 ---
@@ -73,21 +74,24 @@ Für Formulare, Aushänge, Merkblätter — kein Event-Feed.
 </head>
 <body data-title="Titel für die Fußzeile">
   <!-- Inhalt hier -->
+  <div class="stand">Stand: {{ erstellt }}</div>
 </body>
 </html>
 ```
 
+Für Querformat `class="landscape"` am `<body>` ergänzen (dann ohne Fußzeile, `data-title` entfällt).
+
 **main.py-Ergänzungen:**
 
 ```python
-# In STATIC_TEMPLATES eintragen (Name ohne Erweiterung):
+# In STATIC_TEMPLATES eintragen (Name ohne Erweiterung, Zielordner):
 STATIC_TEMPLATES = [
     ...
-    "xyz",
+    ("xyz", OUTPUT_VEREIN),
 ]
 ```
 
-Kein weiterer Aufwand — die Schleife übernimmt Laden, Rendern und Ausgabe automatisch.
+In `main.py` ist sonst nichts nötig — die Schleife übernimmt Laden, Rendern und Ausgabe automatisch.
 
 ---
 
@@ -121,9 +125,9 @@ Für Inhalte die sich aus dem Event-Feed ergeben (wie termine.html / termine_rep
 template_neu = env.get_template("neu.html")
 
 # In CONFIGS hinzufügen:
-# (dateiname,      template,     orientierung,  events,   pro_seite, alle_seiten)
-("neu_hoch.pdf",   template_neu, "portrait",    termine,  9,         False),
-("neu_quer.pdf",   template_neu, "landscape",   termine,  6,         False),
+# (dateiname,      template,     orientierung,  events,   pro_seite, alle_seiten, zielordner)
+("neu_hoch.pdf",   template_neu, "portrait",    termine,  7,         False,       OUTPUT_VEREIN),
+("neu_quer.pdf",   template_neu, "landscape",   termine,  5,         False,       OUTPUT_VEREIN),
 ```
 
 ---
@@ -139,20 +143,27 @@ Alle Assets liegen auf `https://share.erfindergeist.org/` — lokaler `assets/`-
 | Repair-Café-Logo | `https://share.erfindergeist.org/img/RC_blueorange.png` |
 | QR-Code Linktree | `https://share.erfindergeist.org/qr/qr_link_to_linktree_H30_stl.svg` |
 | Caveat Bold (Font) | `https://share.erfindergeist.org/fonts/Caveat-Bold.ttf` |
-| Caveat Regular (Font) | `https://share.erfindergeist.org/fonts/Caveat-Regular.ttf` |
+| Caveat Regular (Font, derzeit ungenutzt) | `https://share.erfindergeist.org/fonts/Caveat-Regular.ttf` |
 
-In Templates direkt als absolute URL einbinden — kein `base_url` nötig.
+Bilder in Templates direkt als absolute URL einbinden. Caveat ist in `style.css` bereits eingebunden.
 
 ---
 
 ## Bereits vorhandene Templates
 
+Zielordner der PDFs: siehe Tabelle in `README.md`.
+
 | Template | Output | Beschreibung |
 | --- | --- | --- |
-| `termine.html` | `terminuebersicht_hoch/quer.pdf` | Alle Termine, 1 Seite |
-| `termine_repaircafe.html` | `termine_repaircafe_hoch.pdf` / `repaircafe_quer.pdf` | Repair-Café-Termine, mehrseitig |
+| `termine.html` | `terminuebersicht_hoch.pdf` / `terminuebersicht_quer.pdf` | Plakat, nächste Termine, 1 Seite |
+| `termine_repaircafe.html` | `termine_repaircafe_hoch.pdf` / `termine_repaircafe_quer.pdf` | Plakat, alle Repair-Café-Termine, ggf. mehrseitig |
+| `taetigkeitsnachweis.html` | `taetigkeitsnachweis_{year}.pdf` | Sonderfall: eigene Schleife in `main.py`, Daten aus `chronicle.json` und `links.json` |
 | `repaircafe_haftungsbegrenzung.html` | `repaircafe_haftungsbegrenzung.pdf` | Statisches Formular, 2× A5 auf A4 Quer |
 | `repaircafe_laufzettel.html` | `repaircafe_laufzettel.pdf` | Statisches Formular, 2× A5 auf A4 Quer |
 | `datenschutz.html` | `datenschutz.pdf` | Statisches Dokument, A4 Hoch |
-| `vereinssatzung.html` | `vereinssatzung.pdf` | Statisches Dokument, A4 Hoch, 6 Seiten |
-| `einweisung_werkstatt.html` | `einweisung_werkstatt.pdf` | Statisches Formular, A4 Hoch, 2 Seiten |
+| `videoueberwachung.html` | `videoueberwachung.pdf` | Statisches Dokument, A4 Hoch |
+| `vereinssatzung.html` | `vereinssatzung.pdf` | Statisches Dokument, A4 Hoch, mehrseitig |
+| `einweisung_werkstatt.html` | `einweisung_werkstatt.pdf` | Statisches Formular, A4 Hoch |
+| `verhaltensregeln.html` | `verhaltensregeln.pdf` | Statisches Dokument, A4 Hoch |
+| `kassenpruefbericht.html` | `kassenpruefbericht.pdf` | Statisches Formular, A4 Hoch, 2 Seiten |
+| `unterschriften_mitgliederversammlung.html` | `unterschriften_mitgliederversammlung.pdf` | Statisches Formular, A4 Hoch |
