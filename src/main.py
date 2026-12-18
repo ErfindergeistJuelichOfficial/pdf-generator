@@ -1,16 +1,17 @@
 import pathlib
 import shutil
+import tempfile
 from datetime import datetime
 
 from dotenv import load_dotenv
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import FileSystemLoader
+from jinja2.sandbox import SandboxedEnvironment
 from weasyprint import HTML
 
 load_dotenv()
 
-from fetch import fetch, fetch_chronicle, MONTHS_DE  # noqa: E402 — after load_dotenv
+from fetch import fetch, fetch_chronicle, fetch_templates, MONTHS_DE  # noqa: E402 — after load_dotenv
 
-SRC_DIR = pathlib.Path(__file__).parent
 OUTPUT_DIR = pathlib.Path(__file__).parent.parent / "output"
 OUTPUT_DIR.mkdir(exist_ok=True)
 for _item in OUTPUT_DIR.iterdir():
@@ -28,7 +29,12 @@ OUTPUT_TAETIGKEITSNACHWEISE.mkdir(exist_ok=True)
 OUTPUT_VORLAGEN = OUTPUT_VEREIN / "Vorlagen"
 OUTPUT_VORLAGEN.mkdir(exist_ok=True)
 
-env = Environment(loader=FileSystemLoader(str(SRC_DIR / "templates")))
+_templates_tmp = tempfile.TemporaryDirectory()
+TEMPLATES_DIR = pathlib.Path(_templates_tmp.name)
+fetch_templates(TEMPLATES_DIR)
+
+# Sandbox: the templates come from outside the repo and must not run arbitrary Python
+env = SandboxedEnvironment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
 template_termine = env.get_template("termine.html")
 template_rc = env.get_template("termine_repaircafe.html")
 template_taetigkeitsnachweis = env.get_template("taetigkeitsnachweis.html")
@@ -52,7 +58,7 @@ def _chunk(lst, size):
 
 def _render(tmpl, chunks, orientation):
     html_str = tmpl.render(chunks=chunks, orientation=orientation, erstellt=heute)
-    return HTML(string=html_str, base_url=str(SRC_DIR / "templates")).render()
+    return HTML(string=html_str, base_url=str(TEMPLATES_DIR)).render()
 
 
 for filename, tmpl, orientation, events, per_page, alle, out_dir in CONFIGS:
@@ -80,7 +86,7 @@ STATIC_TEMPLATES = [
 
 for name, out_dir in STATIC_TEMPLATES:
     tmpl = env.get_template(f"{name}.html")
-    doc = HTML(string=tmpl.render(erstellt=heute), base_url=str(SRC_DIR / "templates")).render()
+    doc = HTML(string=tmpl.render(erstellt=heute), base_url=str(TEMPLATES_DIR)).render()
     doc.write_pdf(str(out_dir / f"{name}.pdf"))
     pages = len(doc.pages)
     print(f"  {out_dir.name}/{name}.pdf (statisch, {pages} Seite{'n' if pages > 1 else ''})")
@@ -99,7 +105,7 @@ for year, events in chronicle_by_year.items():
         total=len(events),
         erstellt=heute,
     )
-    doc = HTML(string=html_str, base_url=str(SRC_DIR / "templates")).render()
+    doc = HTML(string=html_str, base_url=str(TEMPLATES_DIR)).render()
     filename = f"taetigkeitsnachweis_{year}.pdf"
     doc.write_pdf(str(OUTPUT_TAETIGKEITSNACHWEISE / filename))
     pages = len(doc.pages)

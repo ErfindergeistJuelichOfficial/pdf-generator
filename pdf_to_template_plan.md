@@ -13,7 +13,7 @@ damit es automatisch bei `podman compose up` und im CI-Release mitgeneriert wird
 
 1. **PDF lesen** — Claude Code kann `.pdf`-Dateien direkt lesen und visualisieren
 2. **Layout analysieren** — statisch oder dynamisch? (siehe Entscheidungsbaum)
-3. **Template erstellen** — `src/templates/<name>.html` (Design System beachten, kein CSS im HTML)
+3. **Template erstellen** — `<name>.html` (Design System beachten, kein CSS im HTML) und in die Cloud nach `Public/Templates` hochladen
 4. **`src/main.py` eintragen** — Template laden + Render-Aufruf ergänzen
 5. **`README.md` updaten** — neue Zeile in der Ausgabetabelle
 6. **`.github/workflows/generate-pdf.yml` updaten** — neue Zeile in der Release-Body-Tabelle

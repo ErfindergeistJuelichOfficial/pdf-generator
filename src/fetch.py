@@ -1,6 +1,9 @@
 import os
+import pathlib
 import requests
 from datetime import datetime
+from urllib.parse import unquote
+from xml.etree import ElementTree
 
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 MONTHS_DE = [
@@ -9,9 +12,28 @@ MONTHS_DE = [
 ]
 TAGS_JSON_URL = "https://share.erfindergeist.org/config/tags.json"
 # Public read-only Nextcloud share "Public" (same one as deploy-share.yml in the website repo)
-CLOUD_CONFIG_URL = "https://cloud.erfindergeist.org/public.php/dav/files/wnTXZ6tpHCbNTDf/Configs"
+CLOUD_URL = "https://cloud.erfindergeist.org/public.php/dav/files/wnTXZ6tpHCbNTDf"
+CLOUD_CONFIG_URL = f"{CLOUD_URL}/Configs"
+CLOUD_TEMPLATES_URL = f"{CLOUD_URL}/Templates"
 CHRONICLE_JSON_URL = f"{CLOUD_CONFIG_URL}/chronicle.json"
 LINKS_JSON_URL = f"{CLOUD_CONFIG_URL}/links.json"
+
+
+def fetch_templates(target_dir: pathlib.Path) -> None:
+    """Download all .html and .css files of the cloud folder into target_dir."""
+    response = requests.request("PROPFIND", f"{CLOUD_TEMPLATES_URL}/", headers={"Depth": "1"}, timeout=15)
+    response.raise_for_status()
+    hrefs = [el.text or "" for el in ElementTree.fromstring(response.content).iter("{DAV:}href")]
+    names = [name for name in (unquote(href).rsplit("/", 1)[-1] for href in hrefs) if name.endswith((".html", ".css"))]
+    # WeasyPrint only warns about missing stylesheets, so check them here
+    for required in ("paper.css", "style.css"):
+        if required not in names:
+            raise FileNotFoundError(f"{required} fehlt in {CLOUD_TEMPLATES_URL}")
+    for name in names:
+        file_response = requests.get(f"{CLOUD_TEMPLATES_URL}/{name}", timeout=15)
+        file_response.raise_for_status()
+        (target_dir / name).write_bytes(file_response.content)
+
 
 def _load_links() -> dict[str, dict]:
     response = requests.get(LINKS_JSON_URL, timeout=15)

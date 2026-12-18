@@ -48,6 +48,9 @@ For a different URL, create a `.env` file (see `.env.example`).
 The Tätigkeitsnachweise are built from `chronicle.json` and `links.json`, which are loaded directly from the
 public Nextcloud share on cloud.erfindergeist.org (`Public/Configs`, URL in `src/fetch.py`).
 
+The HTML templates and their two stylesheets (`paper.css`, `style.css`) are loaded from the same share
+(`Public/Templates`) on every run. Changes there take effect on the next run, without a commit.
+
 ## Automated Generation
 
 A GitHub Actions workflow runs **every Monday at 03:00 UTC** and publishes a new
@@ -59,7 +62,7 @@ The workflow can also be triggered manually via **Actions → Termine PDF generi
 This project recommends two extensions (`.vscode/extensions.json`):
 
 - **[PDF Preview](https://marketplace.visualstudio.com/items?itemName=tomoki1207.pdf)** (`tomoki1207.pdf`) — preview generated PDFs directly in the editor without leaving VS Code.
-- **[Jinja](https://marketplace.visualstudio.com/items?itemName=samuelcolvin.jinjahtml)** (`samuelcolvin.jinjahtml`) — syntax highlighting for the Jinja2 HTML templates in `src/templates/`, suppresses false HTML error markers caused by `{{ }}` and `{% %}` expressions.
+- **[Jinja](https://marketplace.visualstudio.com/items?itemName=samuelcolvin.jinjahtml)** (`samuelcolvin.jinjahtml`) — syntax highlighting for the Jinja2 HTML templates (in a folder named `templates`), suppresses false HTML error markers caused by `{{ }}` and `{% %}` expressions.
 
 ---
 
