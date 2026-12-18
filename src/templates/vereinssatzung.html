@@ -2,159 +2,32 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <style>
-      @page {
-        size: A4 portrait;
-        margin: 18mm 20mm 18mm;
-        @top-right {
-          content: "Vereinssatzung Erfindergeist Jülich e.V. 03.2024";
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 7.5pt;
-          color: #999;
-        }
-        @bottom-right {
-          content: counter(page);
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 8pt;
-          color: #888;
-        }
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 9.5pt;
-        color: #111;
-        line-height: 1.4;
-      }
-
-      /* ── TOC ── */
-      .toc-title {
-        font-size: 14pt;
-        font-weight: bold;
-        color: #2980b9;
-        margin-bottom: 4mm;
-      }
-
-      .toc-row {
-        display: flex;
-        justify-content: space-between;
-        padding: 0.8mm 0;
-        border-bottom: 1px dotted #ccc;
-      }
-
-      .toc-row.sub {
-        padding-left: 6mm;
-      }
-
-      .toc-row a {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        width: 100%;
-        color: #111;
-        text-decoration: none;
-      }
-
-      .toc-row a::after {
-        content: target-counter(attr(href url), page);
-        color: #555;
-        margin-left: 5mm;
-        flex-shrink: 0;
-      }
-
-      /* ── Abschnitte ── */
-      h2 {
-        font-size: 12pt;
-        font-weight: bold;
-        color: #2980b9;
-        margin-top: 7mm;
-        margin-bottom: 2.5mm;
-      }
-
-      h3 {
-        font-size: 9.5pt;
-        font-weight: bold;
-        color: #2980b9;
-        margin-top: 4mm;
-        margin-bottom: 2mm;
-      }
-
-      p {
-        margin-bottom: 3mm;
-        text-align: justify;
-      }
-
-      ol {
-        margin: 1mm 0 3mm 10mm;
-      }
-
-      ul {
-        margin: 1mm 0 3mm 10mm;
-        list-style: disc;
-      }
-
-      ul.alpha {
-        list-style: none;
-        margin-left: 6mm;
-      }
-
-      ul.dash {
-        list-style: none;
-        margin-left: 4mm;
-      }
-
-      ul.dash li::before {
-        content: "– ";
-      }
-
-      li {
-        margin-bottom: 1.5mm;
-        text-align: justify;
-      }
-
-      ol li ol,
-      ol li ul {
-        margin-top: 1mm;
-      }
-    </style>
+    <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body data-title="Vereinssatzung 03.2024">
     <!-- ── Inhaltsverzeichnis ── -->
-    <div class="toc-title">Inhalt</div>
-    <div class="toc-row">
+    <h2>Inhalt</h2>
+    <div class="toc block">
       <a href="#s1">§1 Firmierung des Vereins und Eintragung</a>
-    </div>
-    <div class="toc-row"><a href="#s2">§2 Zweck des Vereins</a></div>
-    <div class="toc-row">
+      <a href="#s2">§2 Zweck des Vereins</a>
       <a href="#s3">§3 Gemeinnützigkeit und Selbstlosigkeit</a>
-    </div>
-    <div class="toc-row"><a href="#s4">§4 Geschäftsjahr</a></div>
-    <div class="toc-row"><a href="#s5">§5 Organe des Vereins</a></div>
-    <div class="toc-row"><a href="#s6">§6 Mitgliederversammlung</a></div>
-    <div class="toc-row"><a href="#s7">§7 Vorstand und Gesamtvorstand</a></div>
-    <div class="toc-row"><a href="#s8">§8 Mitgliedschaft und Beiträge</a></div>
-    <div class="toc-row sub"><a href="#s8-1">(1) Vollmitgliedschaft</a></div>
-    <div class="toc-row sub">
-      <a href="#s8-2">(2) Fördermitgliedschaft/Ehrenmitgliedschaft</a>
-    </div>
-    <div class="toc-row sub"><a href="#s8-3">(3) Mitgliedsbeiträge</a></div>
-    <div class="toc-row sub">
-      <a href="#s8-4">(4) Austritt/Ausschluss aus dem Verein</a>
-    </div>
-    <div class="toc-row"><a href="#s9">§9 Stimmrecht</a></div>
-    <div class="toc-row"><a href="#s10">§10 Ausschluss des Rechtsweges</a></div>
-    <div class="toc-row"><a href="#s11">§11 Auflösung des Vereins</a></div>
-    <div class="toc-row"><a href="#s12">§12 Satzungsänderung</a></div>
-    <div class="toc-row">
+      <a href="#s4">§4 Geschäftsjahr</a>
+      <a href="#s5">§5 Organe des Vereins</a>
+      <a href="#s6">§6 Mitgliederversammlung</a>
+      <a href="#s7">§7 Vorstand und Gesamtvorstand</a>
+      <a href="#s8">§8 Mitgliedschaft und Beiträge</a>
+      <a class="sub" href="#s8-1">(1) Vollmitgliedschaft</a>
+      <a class="sub" href="#s8-2">(2) Fördermitgliedschaft/Ehrenmitgliedschaft</a>
+      <a class="sub" href="#s8-3">(3) Mitgliedsbeiträge</a>
+      <a class="sub" href="#s8-4">(4) Austritt/Ausschluss aus dem Verein</a>
+      <a href="#s9">§9 Stimmrecht</a>
+      <a href="#s10">§10 Ausschluss des Rechtsweges</a>
+      <a href="#s11">§11 Auflösung des Vereins</a>
+      <a href="#s12">§12 Satzungsänderung</a>
       <a href="#s13">§13 Änderung des Zwecks/der Rechtsform des Vereins</a>
+      <a href="#s14">§14 Wahlen und Beschlüsse</a>
     </div>
-    <div class="toc-row"><a href="#s14">§14 Wahlen und Beschlüsse</a></div>
 
     <!-- ── §1 ── -->
     <h2 id="s1">§1 Firmierung des Vereins und Eintragung</h2>
@@ -191,7 +64,7 @@
       </li>
       <li>
         Der Verein legt sein Augenmerk auf Wissensvermittlung durch:
-        <ul class="dash">
+        <ul class="plain dash">
           <li>
             Veranstaltung von Workshops zu Themen der Kunst, Handarbeit, und
             Wissenschaft
@@ -236,7 +109,7 @@
     <!-- ── §5 ── -->
     <h2 id="s5">§5 Organe des Vereins</h2>
     <p>Die Organe des Vereins sind:</p>
-    <ul class="alpha">
+    <ul class="plain">
       <li>(a) Die Mitgliederversammlung</li>
       <li>(b) Der Vorstand und Gesamtvorstand</li>
     </ul>
@@ -270,12 +143,12 @@
     <!-- ── §7 ── -->
     <h2 id="s7">§7 Vorstand und Gesamtvorstand</h2>
     <p>Der Vorstand besteht mindestens aus:</p>
-    <ul class="alpha">
+    <ul class="plain">
       <li>(a) 1. Vorsitzender</li>
       <li>(b) 1. Rechnungsführer</li>
     </ul>
     <p>Der Gesamtvorstand umfasst den Vorstand und seine Vertreter:</p>
-    <ul class="alpha">
+    <ul class="plain">
       <li>(a) 2. Vorsitzender</li>
       <li>(b) 2. Rechnungsführer</li>
     </ul>
@@ -302,7 +175,7 @@
     <p>
       Der Vorstand ist verpflichtet eine Mitgliederversammlung einzuberufen:
     </p>
-    <ul class="alpha">
+    <ul class="plain">
       <li>(a) Innerhalb von drei Monaten nach Abschluss des Geschäftsjahres</li>
       <li>
         (b) Wenn dies mindestens 10% der Mitglieder, unter Angabe der Gründe,
@@ -408,7 +281,7 @@
     <p>
       Auf Antrag können Mitglieder aus dem Verein ausgeschlossen werden, die:
     </p>
-    <ul class="dash">
+    <ul class="plain dash">
       <li>den Interessen des Vereins entgegenarbeiten,</li>
       <li>gegen die Satzung des Vereins verstoßen,</li>
       <li>
@@ -452,7 +325,7 @@
       Ein Mitglied ist darüber hinaus nicht stimmberechtigt, wenn er/sie selbst
       Gegenstand der Abstimmung ist. Beispielhafte Fälle:
     </p>
-    <ul class="dash">
+    <ul class="plain dash">
       <li>
         Beschluss über Rechtsgeschäfte zwischen dem Verein und dem Mitglied,
       </li>

@@ -4,105 +4,11 @@
     <meta charset="utf-8" />
     <link rel="stylesheet" href="paper.css" />
     <link rel="stylesheet" href="style.css" />
-    <style>
-      @page {
-        margin: 20mm 22mm 22mm;
-
-        @bottom-left {
-          content: "Kassenprüfbericht";
-          font: 8pt Arial, Helvetica, sans-serif;
-          color: #555;
-        }
-
-        @bottom-center {
-          content: "Erfindergeist Jülich e.V.";
-          font: 8pt Arial, Helvetica, sans-serif;
-          color: #555;
-        }
-
-        @bottom-right {
-          content: counter(page) "/" counter(pages);
-          font: 8pt Arial, Helvetica, sans-serif;
-          color: #555;
-        }
-      }
-
-      body {
-        padding: 0;
-        font-size: 10pt;
-      }
-
-      section {
-        margin-bottom: 10mm;
-      }
-
-      h2 {
-        margin-bottom: 2mm;
-      }
-
-      .page-break {
-        break-before: page;
-      }
-
-      .blank {
-        display: inline-block;
-        border-bottom: 1px solid #111;
-        height: 1em;
-      }
-
-      .names {
-        width: 100%;
-        border-collapse: collapse;
-      }
-
-      .names td {
-        border: 1px solid #111;
-        height: 14mm;
-        padding: 0 2mm;
-        vertical-align: middle;
-      }
-
-      .check {
-        position: relative;
-        padding-left: 7mm;
-        margin-bottom: 3.5mm;
-      }
-
-      .check::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.4mm;
-        width: 3.5mm;
-        height: 3.5mm;
-        border: 1px solid #111;
-      }
-
-      .check-group {
-        margin-bottom: 8mm;
-      }
-
-      .write-line {
-        border-bottom: 1px solid #111;
-        height: 12mm;
-      }
-
-      .sig-line {
-        border-bottom: 1px solid #111;
-        height: 18mm;
-        margin-bottom: 1mm;
-      }
-
-      .sig-label {
-        font-size: 8pt;
-        color: #555;
-      }
-    </style>
   </head>
-  <body>
+  <body data-title="Kassenprüfbericht">
     <h1>
       Kassenprüfbericht für das Jahr
-      <span class="blank" style="width: 25mm"></span>
+      <span class="blank"></span>
     </h1>
 
     <section>
@@ -112,23 +18,23 @@
 
     <section>
       <h2>Namen der Kassenprüfer*innen</h2>
-      <table class="names">
-        <tr><td>1.</td></tr>
-        <tr><td>2.</td></tr>
+      <table class="grid">
+        <tr class="tall"><td>1.</td></tr>
+        <tr class="tall"><td>2.</td></tr>
       </table>
     </section>
 
     <section>
       <h2>Vorgelegte Unterlagen</h2>
       <p>Die Belege und Kontoauszüge lagen</p>
-      <div class="check-group">
+      <div class="block">
         <div class="check">vollständig</div>
         <div class="check">unvollständig vor.</div>
       </div>
-      <div class="check-group">
+      <div class="block">
         <div class="check">Die Belege sind eindeutig gekennzeichnet.</div>
       </div>
-      <div class="check-group">
+      <div class="block">
         <div class="check">
           Die Kassenprüfer schlagen die Entlastung der Vorstandschaft vor.
         </div>
@@ -136,10 +42,10 @@
           Die Kassenprüfer stimmen der Entlastung nicht zu.
         </div>
       </div>
-      <div class="check-group">
+      <div class="block">
         <div class="check">
           Ein weiterer Prüfungstermin ist für den
-          <span class="blank" style="width: 45mm"></span> angesetzt.
+          <span class="blank"></span> angesetzt.
         </div>
       </div>
     </section>

@@ -1,6 +1,48 @@
+/* Seitenformat, Rand und Grundschrift: gilt für alle Templates */
 @page {
   size: A4 portrait;
-  margin: 0;
+  margin: 15mm;
+  font: 8pt Arial, Helvetica, sans-serif;
+  color: #555;
+
+  @bottom-left {
+    content: "Erfindergeist Jülich e.V. · " string(doc-title);
+  }
+
+  @bottom-right {
+    content: "Seite " counter(page) " von " counter(pages);
+  }
+}
+
+/* Plakate und Querformat-Formulare: ohne Fußzeile */
+@page poster {
+  @bottom-left {
+    content: none;
+  }
+
+  @bottom-right {
+    content: none;
+  }
+}
+
+@page landscape {
+  size: A4 landscape;
+
+  @bottom-left {
+    content: none;
+  }
+
+  @bottom-right {
+    content: none;
+  }
+}
+
+.portrait {
+  page: poster;
+}
+
+.landscape {
+  page: landscape;
 }
 
 * {
@@ -11,8 +53,12 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 9.0pt;
+  font-size: 9pt;
   color: #111;
   line-height: 1.4;
-  padding: 20mm 22mm 18mm;
+  string-set: doc-title attr(data-title);
+}
+
+.page-break {
+  break-before: page;
 }

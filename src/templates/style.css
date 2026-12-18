@@ -1,23 +1,42 @@
-section {
-  margin-bottom: 1.4rem;
+@font-face {
+  font-family: "Caveat";
+  src: url("https://share.erfindergeist.org/fonts/Caveat-Bold.ttf");
+  font-weight: bold;
 }
 
+/* ── Text ── */
 h1 {
   font-size: 13pt;
-  font-weight: bold;
   text-align: center;
-  margin-bottom: 1.2rem;
+  margin-bottom: 5mm;
 }
 
 h2 {
   font-size: 11pt;
-  font-weight: bold;
   margin-bottom: 1mm;
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 9pt;
+  margin-bottom: 1mm;
+  break-after: avoid;
+}
+
+p,
+ul,
+ol,
+table,
+.block {
+  margin-bottom: 3mm;
+}
+
+section {
+  margin-bottom: 5mm;
 }
 
 p {
   text-align: justify;
-  margin-bottom: 1rem;
 }
 
 a {
@@ -25,41 +44,277 @@ a {
   text-decoration: none;
 }
 
-ul {
-  padding-left: 1.6rem;
+ul,
+ol {
+  padding-left: 6mm;
 }
 
-ul li {
-  list-style-type: disc;
+li ul,
+li ol {
+  margin-bottom: 0;
 }
 
-ul ul {
-  padding-left: 1.6rem;
+.plain {
+  list-style: none;
 }
 
-ul ul li {
-  list-style-type: circle;
+.dash li::before {
+  content: "– ";
 }
 
-ul ul ul {
-  padding-left: 1.6rem;
+.center {
+  text-align: center;
 }
 
-ul ul ul li {
-  list-style-type: square;
-}
-
-.responsible {
-  margin-bottom: 1.4rem;
-}
-
-.responsible strong {
-  display: block;
-  margin-bottom: 0.4rem;
-}
-
-.stand {
-  font-size: 10pt;
+.small,
+.stand,
+.sig-label {
+  font-size: 8pt;
   color: #555;
-  margin-top: 1.2rem;
+}
+
+/* ── Inhaltsverzeichnis ── */
+/* Kein Flexbox: WeasyPrint liefert target-counter darin immer 0 */
+.toc a {
+  display: block;
+  position: relative;
+  padding: 0.8mm 0;
+  border-bottom: 1px dotted #ccc;
+}
+
+.toc a::after {
+  content: target-counter(attr(href url), page);
+  position: absolute;
+  right: 0;
+}
+
+.toc .sub {
+  padding-left: 6mm;
+}
+
+/* ── Tabellen: .grid zum Ausfüllen, .list für Termine ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1mm 2mm;
+}
+
+.grid {
+  table-layout: fixed;
+}
+
+.grid th,
+.grid td {
+  border: 1px solid #111;
+  height: 7mm;
+  vertical-align: middle;
+}
+
+.grid .tall td {
+  height: 12mm;
+}
+
+.grid .label {
+  width: 30%;
+}
+
+.list tr {
+  break-inside: avoid;
+}
+
+.list td {
+  border-bottom: 1px solid #ddd;
+  padding: 2mm;
+}
+
+.list .date {
+  width: 32mm;
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+.list .place {
+  width: 40mm;
+}
+
+.meta td {
+  padding: 0;
+}
+
+.meta td:first-child {
+  width: 35mm;
+}
+
+/* ── Formularfelder ── */
+.blank {
+  display: inline-block;
+  width: 40mm;
+  height: 1em;
+  border-bottom: 1px solid #111;
+}
+
+.write-line,
+.sig-line {
+  height: 9mm;
+  border-bottom: 1px solid #111;
+}
+
+.write-line {
+  margin-bottom: 1mm;
+}
+
+.sig-row {
+  display: flex;
+  gap: 8mm;
+  margin-bottom: 3mm;
+}
+
+.sig-field {
+  flex: 1;
+}
+
+.check {
+  position: relative;
+  padding-left: 6mm;
+  margin-bottom: 1.5mm;
+}
+
+.check::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5mm;
+  width: 3mm;
+  height: 3mm;
+  border: 1px solid #111;
+}
+
+.notes {
+  height: 60mm;
+  border: 1px solid #111;
+  padding: 2mm;
+  margin-bottom: 3mm;
+}
+
+.cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 5mm;
+}
+
+/* ── Zwei Exemplare nebeneinander (2× A5 auf A4 quer) ── */
+.two-up {
+  display: flex;
+  gap: 30mm;
+  height: 180mm;
+}
+
+.copy {
+  flex: 1;
+  position: relative;
+}
+
+.copy + .copy::before {
+  content: "";
+  position: absolute;
+  top: -15mm;
+  bottom: -15mm;
+  left: -15mm;
+  border-left: 1px dashed #aaa;
+}
+
+/* ── Terminplakate ── */
+.poster {
+  --main: #159989;
+  --accent: #f9b338;
+  --tint: #f1f9f8;
+  font-size: 11pt;
+}
+
+.poster.repaircafe {
+  --main: #1a237e;
+  --accent: #e87722;
+  --tint: #f3f3f8;
+}
+
+.poster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 4mm;
+  margin-bottom: 4mm;
+}
+
+.poster-header img {
+  height: 20mm;
+}
+
+.poster-title,
+.event-title,
+.info-title {
+  font-family: "Caveat", cursive;
+  font-weight: bold;
+  color: var(--main);
+}
+
+.poster-title {
+  font-size: 48pt;
+  line-height: 20mm;
+}
+
+.event-title,
+.info-title {
+  font-size: 15pt;
+  line-height: 1.2;
+}
+
+.poster .list tr:nth-child(even) {
+  background: var(--tint);
+}
+
+.poster .list .date {
+  width: 38mm;
+}
+
+.poster .list .place {
+  width: 45mm;
+}
+
+/* Randlos am unteren Seitenrand, gleicht den Seitenrand aus paper.css aus */
+.poster-bottom {
+  position: fixed;
+  bottom: -15mm;
+  left: -15mm;
+  right: -15mm;
+  font-size: 9pt;
+}
+
+.info-block,
+.poster-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6mm;
+  padding: 4mm 15mm;
+}
+
+.info-block img {
+  height: 24mm;
+}
+
+.poster-footer {
+  background: var(--tint);
+  border-top: 3px solid var(--main);
+  padding-bottom: 12mm;
+}
+
+.poster-footer img {
+  height: 12mm;
 }

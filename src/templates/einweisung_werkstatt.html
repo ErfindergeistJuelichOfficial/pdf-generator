@@ -4,102 +4,31 @@
     <meta charset="utf-8" />
     <link rel="stylesheet" href="paper.css" />
     <link rel="stylesheet" href="style.css" />
-    <style>
-      .meta-block {
-        margin-bottom: 4mm;
-      }
-
-      .meta-row {
-        display: flex;
-        align-items: flex-end;
-        gap: 4mm;
-        margin-bottom: 2.5mm;
-      }
-
-      .meta-label {
-        white-space: nowrap;
-        min-width: 38mm;
-      }
-
-      .meta-value-bold {
-        font-weight: bold;
-      }
-
-      .meta-underline {
-        flex: 1;
-        border-bottom: 1px solid #111;
-        height: 5mm;
-      }
-
-      .machine-cloud {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2mm 5mm;
-        margin-bottom: 2.5mm;
-      }
-
-      .write-section {
-        margin: 6mm 0 4mm;
-      }
-
-      .write-line {
-        border-bottom: 1px solid #aaa;
-        height: 6.5mm;
-      }
-
-      .sig-name-field {
-        width: 65mm;
-        border-bottom: 1px solid #111;
-        height: 6mm;
-        margin-bottom: 1mm;
-      }
-
-      .sig-row {
-        display: flex;
-        gap: 8mm;
-        margin-top: 5mm;
-      }
-
-      .sig-field {
-        flex: 1;
-      }
-
-      .sig-line {
-        border-bottom: 1px solid #111;
-        height: 6mm;
-        margin-bottom: 1mm;
-      }
-
-      .sig-label {
-        font-size: 8pt;
-        color: #555;
-      }
-    </style>
   </head>
-  <body>
+  <body data-title="Einweisungsbestätigung">
     <h1>Einweisungsbestätigung und Haftungsausschluss</h1>
 
-    <div class="responsible">
-      <strong>Verantwortliche Stelle:</strong>
+    <div class="block">
+      <strong>Verantwortliche Stelle:</strong><br />
       Erfindergeist Jülich e.V.<br />
       Pfarrer-Engels-Straße 24, 52428 Jülich<br />
       <a href="mailto:vorstand@erfindergeist.org">vorstand@erfindergeist.org</a>
     </div>
 
-    <div class="meta-block">
-      <div class="meta-row">
-        <span class="meta-label">Arbeitsbereich:</span>
-        <span class="meta-value-bold">Offene Werkstatt</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-label">Durchgeführt von:</span>
-        <span class="meta-underline"></span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-label">Durchgeführt am:</span>
-        <span class="meta-underline"></span>
-      </div>
-    </div>
+    <table class="grid">
+      <tr>
+        <td class="label">Arbeitsbereich:</td>
+        <td><strong>Offene Werkstatt</strong></td>
+      </tr>
+      <tr>
+        <td>Durchgeführt von:</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Durchgeführt am:</td>
+        <td></td>
+      </tr>
+    </table>
 
     <p>
       Folgende Person wurde über Gefahren, Arbeitssicherheit, Gesundheitsschutz
@@ -107,7 +36,7 @@
       ausschreiben):
     </p>
 
-    <div class="machine-cloud">
+    <div class="cloud">
       <span>3D-Drucker2</span>
       <span>Bandsäge</span>
       <span>Buttonmaschine</span>
@@ -133,7 +62,7 @@
       <span>Winkelschleifer</span>
     </div>
 
-    <div class="write-section">
+    <div class="block">
       {% for _ in range(4) %}
       <div class="write-line"></div>
       {% endfor %}
@@ -164,8 +93,8 @@
       Begleitung Erziehungsberechtigter in der Werkstatt arbeiten.
     </p>
 
-    <div style="margin-top: 6mm">
-      <div class="sig-name-field"></div>
+    <div class="block">
+      <div class="sig-line"></div>
       <div class="sig-label">Name, Vorname</div>
     </div>
 

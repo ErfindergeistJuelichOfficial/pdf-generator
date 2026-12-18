@@ -10,6 +10,15 @@ podman compose up --build
 Werden die Limits geändert, müssen **README.md** und **`.github/workflows/generate-pdf.yml`** (Release-Body-Tabelle) synchron angepasst werden.
 Umbenennung von Datein müssen in **README.md**, **`.github/workflows/generate-pdf.yml`** (Release-Body-Tabelle), den python scripten und im template Ordner synchron angepasst werden.
 
+## CSS
+
+- Kein CSS in den HTML-Templates: weder `<style>`-Blöcke noch `style="..."`-Attribute.
+- Es gibt genau zwei CSS-Dateien in `src/templates/`, jedes Template bindet beide ein: `paper.css` (Seitenformat, Rand, Grundschrift, Fußzeile) und `style.css` (alle Bausteine). Keine weiteren CSS-Dateien anlegen.
+- Alle Dokumente sollen gleich aussehen: ein Seitenrand, eine Grundschrift. Keine eigenen Ränder, Schriftgrößen oder Abschnitte je Template, sondern vorhandene Klassen nutzen (`.grid`, `.list`, `.block`, `.check`, `.sig-row`, ...).
+- Der Seitenrand (15mm) steht in `paper.css`. `.two-up`, `.copy` und `.poster-bottom` in `style.css` rechnen damit und müssen bei einer Änderung mit angepasst werden.
+- Der Text in der Fußzeile kommt aus `<body data-title="...">`. Querformat über `<body class="landscape">`.
+- Kein Jinja in CSS-Dateien (sie werden nicht gerendert).
+
 ## Nicht-offensichtliche Logik
 
 - `src/fetch.py` liest Tags aus dem `description`-Feld der API und leitet daraus Ort und Beschreibungstext ab.

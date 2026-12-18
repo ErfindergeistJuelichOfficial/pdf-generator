@@ -3,106 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="paper.css" />
-    <style>
-      @page {
-        size: A4 landscape;
-        margin: 0;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 9.5pt;
-        color: #111;
-        background: #fff;
-        display: flex;
-        width: 297mm;
-        height: 210mm;
-        padding: 0;
-      }
-
-      .copy {
-        width: 50%;
-        height: 100%;
-        padding: 13mm 14mm 11mm;
-        position: relative;
-        border-right: 1px dashed #aaa;
-      }
-
-      .copy:last-child {
-        border-right: none;
-      }
-
-      h1 {
-        font-size: 13pt;
-        font-weight: bold;
-        text-align: center;
-        margin-bottom: 6mm;
-      }
-
-      table.meta {
-        border-collapse: collapse;
-        margin-bottom: 5mm;
-      }
-
-      table.meta td {
-        padding: 0.1mm 0;
-        vertical-align: top;
-        line-height: 1.2;
-      }
-
-      table.meta td:first-child {
-        padding-right: 4mm;
-        white-space: nowrap;
-        color: #555;
-      }
-
-      p {
-        margin-bottom: 3mm;
-        text-align: justify;
-        line-height: 1.4;
-      }
-
-      .signatures {
-        position: absolute;
-        bottom: 11mm;
-        left: 14mm;
-        right: 14mm;
-      }
-
-      .sig-lines {
-        display: flex;
-        gap: 8mm;
-        margin-bottom: 3.5mm;
-      }
-
-      .sig-field {
-        flex: 1;
-      }
-
-      .sig-line {
-        border-bottom: 1px solid #111;
-        height: 6mm;
-        margin-bottom: 1mm;
-      }
-
-      .sig-label {
-        font-size: 8pt;
-        color: #555;
-      }
-
-      .stand {
-        font-size: 8pt;
-        color: #555;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="two-up landscape">
     {% for _ in [1, 2] %}
     <div class="copy">
       <h1>Haftungsbegrenzung</h1>
@@ -169,8 +72,8 @@
         Veranstaltung nun wieder zu verlassen.
       </p>
 
-      <div class="signatures">
-        <div class="sig-lines">
+      <div>
+        <div class="sig-row">
           <div class="sig-field">
             <div class="sig-line"></div>
             <div class="sig-label">Ort, Datum</div>

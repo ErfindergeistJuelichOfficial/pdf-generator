@@ -4,67 +4,28 @@
     <meta charset="utf-8" />
     <link rel="stylesheet" href="paper.css" />
     <link rel="stylesheet" href="style.css" />
-    <style>
-      body {
-        font-size: 10pt;
-      }
-
-      .meeting {
-        text-align: center;
-        margin-bottom: 8mm;
-      }
-
-      .blank {
-        display: inline-block;
-        border-bottom: 1px solid #111;
-        height: 1em;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-        margin-bottom: 8mm;
-      }
-
-      th,
-      td {
-        border: 1px solid #111;
-        padding: 1mm 2mm;
-        text-align: left;
-        vertical-align: middle;
-      }
-
-      .functions td {
-        height: 14mm;
-      }
-
-      .members td {
-        height: 7mm;
-      }
-    </style>
   </head>
-  <body>
+  <body data-title="Unterschriften Mitgliederversammlung">
     <h1>Unterschriften Mitgliederversammlung</h1>
 
-    <div class="meeting">
-      Ort: <span class="blank" style="width: 50mm"></span>
-      Datum: <span class="blank" style="width: 35mm"></span><br />
+    <div class="block center">
+      Ort: <span class="blank"></span>
+      Datum: <span class="blank"></span><br />
       Erfindergeist Jülich e.V. (VR 2839)
     </div>
 
-    <table class="functions">
+    <table class="grid">
       <tr>
-        <th style="width: 28%">Funktion</th>
+        <th>Funktion</th>
         <th>Name</th>
         <th>Unterschrift</th>
       </tr>
-      <tr><td>Protokollführer</td><td></td><td></td></tr>
-      <tr><td>Versammlungsleiter</td><td></td><td></td></tr>
+      <tr class="tall"><td>Protokollführer</td><td></td><td></td></tr>
+      <tr class="tall"><td>Versammlungsleiter</td><td></td><td></td></tr>
     </table>
 
     <h2>Mitglieder</h2>
-    <table class="members">
+    <table class="grid">
       <tr>
         <th>Name</th>
         <th>Unterschrift</th>
