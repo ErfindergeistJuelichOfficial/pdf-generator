@@ -1,5 +1,8 @@
 # pdf-termine
 
+> **⚠️ Archived:** This project has been migrated to the website repository and is no longer maintained here.
+> Development continues at [ErfindergeistJuelichOfficial/website → `downloads/`](https://github.com/ErfindergeistJuelichOfficial/website/tree/main/downloads).
+
 Generates event schedule PDFs for **Erfindergeist Jülich e.V.**
 Events are fetched live from [erfindergeist.org](https://erfindergeist.org).
 
