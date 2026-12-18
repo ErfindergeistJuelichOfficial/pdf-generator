@@ -25,6 +25,8 @@ OUTPUT_COMPLIANCE = OUTPUT_VEREIN / "Compliance"
 OUTPUT_COMPLIANCE.mkdir(exist_ok=True)
 OUTPUT_TAETIGKEITSNACHWEISE = OUTPUT_VEREIN / "Taetigkeitsnachweise"
 OUTPUT_TAETIGKEITSNACHWEISE.mkdir(exist_ok=True)
+OUTPUT_VORLAGEN = OUTPUT_VEREIN / "Vorlagen"
+OUTPUT_VORLAGEN.mkdir(exist_ok=True)
 
 env = Environment(loader=FileSystemLoader(str(SRC_DIR / "templates")))
 template_termine = env.get_template("termine.html")
@@ -72,6 +74,8 @@ STATIC_TEMPLATES = [
     ("vereinssatzung",                OUTPUT_VEREIN),
     ("einweisung_werkstatt",          OUTPUT_WERKSTATT),
     ("verhaltensregeln",              OUTPUT_WERKSTATT),
+    ("kassenpruefbericht",            OUTPUT_VORLAGEN),
+    ("unterschriften_mitgliederversammlung", OUTPUT_VORLAGEN),
 ]
 
 for name, out_dir in STATIC_TEMPLATES:

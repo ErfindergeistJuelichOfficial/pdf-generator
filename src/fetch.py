@@ -111,7 +111,7 @@ def fetch() -> list[dict]:
     termine = []
     for event in raw:
         title = event.get("summary", "")
-        desc_raw = event.get("description", "")
+        desc_raw = event.get("description") or ""
         status = event.get("status", "")
 
         if status != "CONFIRMED":
